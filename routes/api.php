@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\usercontroller;
 use App\Http\Controllers\AuthuserController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ImagesController;
 use App\Http\Controllers\ProductController;
 
 Route::get('/user', function (Request $request) {
@@ -16,6 +17,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::resource('/users', userController::class);
     Route::resource('/category', CategoryController::class);
     Route::resource('/product', ProductController::class);
+    Route::resource('/image', ImagesController::class);
 });
 
 

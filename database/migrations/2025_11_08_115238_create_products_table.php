@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('price');
-            $table->string('discount');
-            $table->string('number');
-            $table->string('image_id');
+            $table->string('name')->nullable();
+            $table->foreignId('category')->references('id')->on('categories')->cascadeOnDelete();
+            $table->string('price')->nullable();
+            $table->string('discount')->nullable();
+            $table->string('number')->nullable();
             $table->timestamps();
         });
     }

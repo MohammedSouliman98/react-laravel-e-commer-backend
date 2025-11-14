@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\productRequest;
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\updateProductRequest;
+use App\Http\Resources\productResource;
+use App\Models\category;
 use App\Models\product;
-use Illuminate\Http\Request;
+
+use function Laravel\Prompts\select;
 
 class ProductController extends Controller
 {
@@ -13,7 +17,9 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return  product::all();
+        $product = product::all();
+
+        return productResource::collection($product);
     }
 
     /**
@@ -27,13 +33,13 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(productRequest $request)
+    public function store(StoreProductRequest $request)
     {
-        $validate =   $request->validated();
 
-        product::create($validate);
+        $product =  product::create($request->validated());
         return response()->json([
-            'data' => 'category created successfuly'
+            'data' => $product,
+            'message' => 'product created successfuly'
         ]);
     }
 
@@ -56,11 +62,9 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(productRequest $request, product $product)
+    public function update(updateProductRequest $request, product $product)
     {
-
-        $validate =  $request->validated();
-        $product->update($validate);
+        $product->update($request->validated());
         return response()->json([
             'data' => $product
         ]);
