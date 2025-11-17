@@ -22,9 +22,10 @@ class updateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'string|nullable',
-            'price' => 'nullable',
-            'discount'  => 'nullable',
+            'name' => 'string|nullable|min:5',
+            'price' => 'numeric|nullable',
+            'discount'  => 'numeric|nullable',
+            'category' => 'numeric|exists:categories,id',
         ];
     }
 }

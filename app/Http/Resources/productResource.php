@@ -19,9 +19,14 @@ class productResource extends JsonResource
             "name" => $this->name,
             "price" => $this->price,
             "discount" => $this->discount,
-            "category" => $this->categorys->name,
+            "category_id" => $this->categorys->id,
+            "category_name" => $this->categorys->name,
             "images" => $this->getMedia('*')->map(function ($image) {
-                return $image->getUrl();
+                return  [
+                    'name' =>     $image->file_name,
+                    "url" =>   $image->getUrl(),
+                    "size" =>   $image->size,
+                ];
             }),
         ];
     }

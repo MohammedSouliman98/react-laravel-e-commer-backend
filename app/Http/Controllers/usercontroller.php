@@ -14,8 +14,9 @@ class usercontroller extends Controller
      */
     public function index()
     {
-        $user = user::with('roles')->get();
-        return $user;
+        return  response()->json([
+            'data' => user::with('roles')->get()
+        ]);
     }
 
     /**

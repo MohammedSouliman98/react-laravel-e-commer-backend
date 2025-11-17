@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\category;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 use function Pest\Laravel\delete;
 
@@ -14,7 +15,9 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return  category::all();
+        return  response()->json([
+            'data' => category::all()
+        ]);
     }
 
     /**
