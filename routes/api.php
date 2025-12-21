@@ -15,12 +15,13 @@ Route::get('/user', function (Request $request) {
 
 Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::resource('/users', userController::class);
-    Route::resource('/category', CategoryController::class);
-    Route::resource('/product', ProductController::class);
-    Route::resource('/image', ImagesController::class);
+    Route::get('/userinfo', [usercontroller::class, "userinfo"]);
 });
 
 
+Route::resource('/category', CategoryController::class);
+Route::resource('/product', ProductController::class);
+Route::resource('/image', ImagesController::class);
 Route::post('/login', [AuthuserController::class, 'login']);
 Route::post('/register', [AuthuserController::class, 'register']);
 Route::post('/logout', [AuthuserController::class, 'logout']);

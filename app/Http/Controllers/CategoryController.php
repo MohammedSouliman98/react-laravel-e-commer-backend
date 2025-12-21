@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\categoryResource;
 use App\Models\category;
 use Illuminate\Http\Request;
+use Spatie\Image\Image;
 use Symfony\Component\HttpFoundation\Response;
 
 use function Pest\Laravel\delete;
@@ -15,14 +17,12 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return  response()->json([
-            'data' => category::all()
-        ]);
-    }
+        return  categoryResource::collection(category::all());
 
-    /**
-     * Show the form for creating a new resource.
-     */
+        /**
+         * Show the form for creating a new resource.
+         */
+    }
     public function create()
     {
         //
@@ -33,13 +33,19 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+
+
         $request->validate([
             'name' => 'required|string|min:5',
+            'images' => 'nullable|image|max:2048'
         ]);
-
-        category::create([
+        $category =  category::create([
             'name' => $request->name
         ]);
+        if ($request->hasFile('images')) {
+            $category->addMedia($request->file('images'))
+                ->toMediaCollection();
+        }
         return response()->json([
             'data' => 'category created successfuly'
         ]);
@@ -50,7 +56,7 @@ class CategoryController extends Controller
      */
     public function show(category $category)
     {
-        return $category;
+        return new categoryResource($category);
     }
 
     /**

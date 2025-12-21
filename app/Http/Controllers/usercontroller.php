@@ -71,9 +71,11 @@ class usercontroller extends Controller
 
         $data = $request->validate([
             'name' => 'min:5|string',
-            'email' => 'email|unique:users,email',
+            'email' => 'email|unique:users,email,' . $user->id,
+            "role" => 'required|string|exists:roles,name',
         ]);
         $user->update($data);
+        $user->syncRoles($data['role']);
         return response()->json([
             'data' => $user
         ]);
@@ -87,6 +89,13 @@ class usercontroller extends Controller
         $user->delete();
         return response()->json([
             'message' => 'deleted successfuly'
+        ]);
+    }
+
+    public function userinfo(Request $request)
+    {
+        return response()->json([
+            'data' => $request->user()
         ]);
     }
 }

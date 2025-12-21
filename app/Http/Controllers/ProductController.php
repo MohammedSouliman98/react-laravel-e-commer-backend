@@ -35,7 +35,7 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
-
+        // dd($request->all());
         $product =  product::create($request->validated());
         return response()->json([
             'data' => $product,
