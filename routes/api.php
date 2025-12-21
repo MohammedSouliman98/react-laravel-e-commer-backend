@@ -13,8 +13,8 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
-    Route::resource('/users', userController::class);
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::resource('/users', userController::class)->middleware('role:admin');
     Route::get('/userinfo', [usercontroller::class, "userinfo"]);
 });
 

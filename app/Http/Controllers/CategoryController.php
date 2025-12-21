@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\updateCategoryRequest;
 use App\Http\Resources\categoryResource;
 use App\Models\category;
 use Illuminate\Http\Request;
-use Spatie\Image\Image;
-use Symfony\Component\HttpFoundation\Response;
 
-use function Pest\Laravel\delete;
 
 class CategoryController extends Controller
 {
@@ -70,15 +68,23 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, category $category)
+    public function update(updateCategoryRequest $request, category $category)
     {
 
-        $request->validate([
-            'name' => 'min:5|string',
-        ]);
+        $request->validated();
         $category->update([
             'name' => $request->name
         ]);
+        if ($request->hasFile('images')) {
+            $oldMedia = $category->getFirstMedia();
+
+            if ($oldMedia) {
+                $oldMedia->delete();
+            }
+
+            $category->addMedia($request->file('images'))
+                ->toMediaCollection();
+        }
         return response()->json([
             'data' => $category
         ]);
